@@ -41,6 +41,7 @@ START=`date +%s`
 BUILD_DATE="$(date +%Y%m%d)"
 WITHOUT_CHECK_API=true
 WITH_SU=true
+WITH_GMS=true
 
 echo "Preparing local manifests"
 mkdir -p .repo/local_manifests
@@ -96,6 +97,7 @@ build_treble() {
         ("A64BO") TARGET=a64_boS;;
         ("64B") TARGET=arm64_bvS;;
         ("64BG") TARGET=arm64_bgS;;
+        ("64") TARGET=arm64_boN;;
         (*) echo "Invalid target - exiting"; exit 1;;
     esac
     lunch lineage_${TARGET}-userdebug
