@@ -40,8 +40,8 @@ echo\
 START=`date +%s`
 BUILD_DATE="$(date +%Y%m%d)"
 WITHOUT_CHECK_API=true
-WITH_SU=true
-WITH_GMS=true
+export WITH_SU=true
+export WITH_GMS=true
 
 echo "Preparing local manifests"
 mkdir -p .repo/local_manifests
