@@ -5,7 +5,7 @@ Subject: [PATCH] LineageParts: Invert per-app stretch-to-fullscreen
 
 Change-Id: Icb02c8dfd84882f736e37d6cd92c35e5eb288faa
 ---
- res/layout/long_screen_layout.xml                           | 2 +-
+ res/layout/application_toggle_layout.xml                    | 2 +-
  res/values-zh-rCN/strings.xml                               | 6 +++---
  res/values/strings.xml                                      | 6 +++---
  res/xml/long_screen_prefs.xml                               | 2 +-
@@ -13,10 +13,10 @@ Change-Id: Icb02c8dfd84882f736e37d6cd92c35e5eb288faa
  .../lineageparts/applications/LongScreenSettings.java       | 2 +-
  6 files changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/res/layout/long_screen_layout.xml b/res/layout/long_screen_layout.xml
-index 40d0938..1119cef 100644
---- a/res/layout/long_screen_layout.xml
-+++ b/res/layout/long_screen_layout.xml
+diff --git a/res/layout/application_toggle_layout.xml b/res/layout/application_toggle_layout.xml
+index 9d5c121..1e3fa57 100644
+--- a/res/layout/application_toggle_layout.xml
++++ b/res/layout/application_toggle_layout.xml
 @@ -36,7 +36,7 @@
          android:layout_width="wrap_content"
          android:layout_height="wrap_content"
@@ -27,10 +27,10 @@ index 40d0938..1119cef 100644
          android:visibility="gone" />
  
 diff --git a/res/values-zh-rCN/strings.xml b/res/values-zh-rCN/strings.xml
-index ee5f7f9..eeed571 100644
+index d1ca3ce..50f8e52 100644
 --- a/res/values-zh-rCN/strings.xml
 +++ b/res/values-zh-rCN/strings.xml
-@@ -448,9 +448,9 @@
+@@ -455,9 +455,9 @@
      <string name="auto_power_save_summary_on">电量 %s 时自动启用省电</string>
      <string name="auto_power_save_summary_off">不要自动启用省电</string>
      <string name="auto_power_save_never">永不</string>
@@ -44,10 +44,10 @@ index ee5f7f9..eeed571 100644
      <string name="charging_sounds_enabled_title">启用</string>
      <string name="charging_sounds_enabled_summary">连接或断开电源时发出声音</string>
 diff --git a/res/values/strings.xml b/res/values/strings.xml
-index 65d799a..ff23ae9 100644
+index 5d487ad..4426871 100644
 --- a/res/values/strings.xml
 +++ b/res/values/strings.xml
-@@ -579,9 +579,9 @@
+@@ -590,9 +590,9 @@
      <string name="auto_power_save_never">Never</string>
  
      <!-- Applications: Long screen -->
@@ -58,8 +58,8 @@ index 65d799a..ff23ae9 100644
 +    <string name="inverse_long_screen_settings_summary">Prevent selected apps from utilizing stretch-to-fullscreen</string>
 +    <string name="inverse_long_screen_settings_no_apps">No apps</string>
  
-     <!-- Sounds: Charging sounds -->
-     <string name="charging_sounds_settings_title">Charging sounds</string>
+     <!-- Applications: Force dark -->
+     <string name="force_dark_settings_title">Force dark apps</string>
 diff --git a/res/xml/long_screen_prefs.xml b/res/xml/long_screen_prefs.xml
 index ec947fa..20da90a 100644
 --- a/res/xml/long_screen_prefs.xml
@@ -73,10 +73,10 @@ index ec947fa..20da90a 100644
  
  </PreferenceScreen>
 diff --git a/res/xml/parts_catalog.xml b/res/xml/parts_catalog.xml
-index a4346c7..e21d7d5 100644
+index 8d400d3..afb2110 100644
 --- a/res/xml/parts_catalog.xml
 +++ b/res/xml/parts_catalog.xml
-@@ -92,8 +92,8 @@
+@@ -98,8 +98,8 @@
            lineage:xmlRes="@xml/perf_profile_settings" />
  
      <part android:key="long_screen_settings"
@@ -88,18 +88,18 @@ index a4346c7..e21d7d5 100644
            lineage:xmlRes="@xml/long_screen_prefs" />
  
 diff --git a/src/org/lineageos/lineageparts/applications/LongScreenSettings.java b/src/org/lineageos/lineageparts/applications/LongScreenSettings.java
-index ac04058..50ff8f6 100644
+index fd4828b..f195f7b 100644
 --- a/src/org/lineageos/lineageparts/applications/LongScreenSettings.java
 +++ b/src/org/lineageos/lineageparts/applications/LongScreenSettings.java
-@@ -246,7 +246,7 @@ public class LongScreenSettings extends SettingsPreferenceFragment
-             mApplicationsState.ensureIcon(entry);
-             holder.icon.setImageDrawable(entry.icon);
-             holder.state.setTag(entry);
--            holder.state.setChecked(mLongScreen.shouldForceLongScreen(entry.info.packageName));
-+            holder.state.setChecked(!(mLongScreen.shouldForceLongScreen(entry.info.packageName)));
-             return holder.rootView;
-         }
+@@ -49,7 +49,7 @@ public class LongScreenSettings extends ApplicationToggleSettings {
  
+     @Override
+     boolean isApplicationSelected(ApplicationsState.AppEntry entry) {
+-        return mLongScreen.shouldForceLongScreen(entry.info.packageName);
++        return !(mLongScreen.shouldForceLongScreen(entry.info.packageName));
+     }
+ 
+ }
 -- 
-2.17.1
+2.34.1
 
